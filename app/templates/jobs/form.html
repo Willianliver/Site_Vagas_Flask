@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "macros.html" import field %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+  <h1 class="h3 mb-3">{{ heading }}</h1>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ field(form.title) }}
+    {{ field(form.description, rows=8) }}
+    <div class="row">
+      <div class="col-md-4">{{ field(form.level) }}</div>
+      <div class="col-md-4">{{ field(form.work_mode) }}</div>
+      <div class="col-md-4">{{ field(form.contract) }}</div>
+    </div>
+    {{ field(form.location) }}
+    <div class="row">
+      <div class="col-md-6">{{ field(form.salary_min) }}</div>
+      <div class="col-md-6">{{ field(form.salary_max) }}</div>
+    </div>
+    {{ field(form.skills_text) }}
+    {{ form.submit(class="btn btn-primary") }}
+    <a class="btn btn-link" href="{{ url_for('jobs.mine') }}">Cancelar</a>
+  </form>
+</div></div>
+{% endblock %}

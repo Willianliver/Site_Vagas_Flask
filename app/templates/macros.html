@@ -1,0 +1,25 @@
+{% macro field(f, rows=none, type=none) %}
+<div class="mb-3">
+  {{ f.label(class="form-label") }}
+  {% set css = "form-select" if f.type == "SelectField" else "form-control" %}
+  {% if f.errors %}{% set css = css ~ " is-invalid" %}{% endif %}
+  {% if rows %}{{ f(class=css, rows=rows) }}
+  {% elif type %}{{ f(class=css, type=type) }}
+  {% else %}{{ f(class=css) }}{% endif %}
+  {% for error in f.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro job_card(job) %}
+<div class="card mb-3 shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between gap-3">
+      <h2 class="h5 mb-1"><a class="stretched-link text-decoration-none" href="{{ url_for('jobs.detail', job_id=job.id) }}">{{ job.title }}</a></h2>
+      <small class="text-muted text-nowrap">{{ job.created_at|date_br }}</small>
+    </div>
+    <p class="text-muted mb-2">{{ job.company.name }}{% if job.location %} · {{ job.location }}{% endif %}</p>
+    <p class="mb-2">{{ LEVELS[job.level] }} · {{ WORK_MODES[job.work_mode] }} · {{ CONTRACTS[job.contract] }} · <strong>{{ job|salary_range }}</strong></p>
+    {% for skill in job.skills %}<span class="badge text-bg-secondary me-1">{{ skill.name }}</span>{% endfor %}
+  </div>
+</div>
+{% endmacro %}

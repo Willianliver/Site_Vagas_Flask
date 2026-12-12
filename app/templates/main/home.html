@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "macros.html" import job_card with context %}
+{% block title %}Início{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm text-center">
+  <h1 class="fw-bold">Vagas de tecnologia, sem enrolação</h1>
+  <p class="lead text-muted">Encontre a sua próxima oportunidade.</p>
+  <form class="row g-2 justify-content-center" action="{{ url_for('jobs.index') }}" method="get" role="search">
+    <div class="col-md-6"><input class="form-control form-control-lg" type="search" name="q" placeholder="Cargo, tecnologia ou empresa" aria-label="Buscar vagas"></div>
+    <div class="col-auto"><button class="btn btn-primary btn-lg">Buscar</button></div>
+  </form>
+</div>
+<h2 class="h4 mb-3">Vagas recentes</h2>
+{% for job in jobs %}{{ job_card(job) }}{% else %}<p class="text-muted">Nenhuma vaga publicada ainda.</p>{% endfor %}
+{% if jobs %}<a href="{{ url_for('jobs.index') }}">Ver todas as vagas</a>{% endif %}
+{% endblock %}

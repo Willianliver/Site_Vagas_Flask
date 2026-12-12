@@ -1,0 +1,4 @@
+.preserve-lines { white-space: pre-line; overflow-wrap: anywhere; }
+.card { overflow-wrap: anywhere; }
+/* formulários ficam acima do link esticado dos cartões */
+.card form { position: relative; z-index: 2; }

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Minhas candidaturas{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Minhas candidaturas</h1>
+{% for item in applications %}
+<div class="card mb-3"><div class="card-body">
+  <h2 class="h5"><a href="{{ url_for('jobs.detail', job_id=item.job_id) }}">{{ item.job.title }}</a></h2>
+  <p class="mb-2">{{ item.job.company.name }} · enviada em {{ item.created_at|date_br }} · <strong>{{ APPLICATION_STATUSES[item.status] }}</strong>{% if not item.job.is_open %} · vaga encerrada{% endif %}</p>
+  <form method="post" action="{{ url_for('applications.cancel', application_id=item.id) }}" data-confirm="Cancelar esta candidatura?">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-sm btn-outline-danger">Cancelar candidatura</button>
+  </form>
+</div></div>
+{% else %}
+<p class="text-muted">Nenhuma candidatura ainda. <a href="{{ url_for('jobs.index') }}">Ver vagas</a></p>
+{% endfor %}
+{% endblock %}

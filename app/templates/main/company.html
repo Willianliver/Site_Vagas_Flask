@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "macros.html" import job_card with context %}
+{% block title %}{{ company.name }}{% endblock %}
+{% block content %}
+<h1>{{ company.name }}</h1>
+{% if company.headline %}<p class="lead">{{ company.headline }}</p>{% endif %}
+{% if company.location %}<p class="text-muted">{{ company.location }}</p>{% endif %}
+{% if company.website %}<p><a href="{{ company.website }}" rel="noopener noreferrer nofollow" target="_blank">{{ company.website }}</a></p>{% endif %}
+<p class="preserve-lines">{{ company.about }}</p>
+<h2 class="h4 mt-4 mb-3">Vagas abertas</h2>
+{% for job in jobs %}{{ job_card(job) }}{% else %}<p class="text-muted">Nenhuma vaga aberta no momento.</p>{% endfor %}
+{% endblock %}

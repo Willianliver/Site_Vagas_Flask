@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Candidatos{% endblock %}
+{% block content %}
+<h1 class="h3">Candidatos</h1>
+<p><a href="{{ url_for('jobs.detail', job_id=job.id) }}">{{ job.title }}</a></p>
+{% for item in applications %}
+{% set person = item.candidate %}
+<div class="card mb-3"><div class="card-body">
+  <h2 class="h5 mb-1">{{ person.name }}</h2>
+  <p class="text-muted mb-1">{{ person.headline }}{% if person.location %} · {{ person.location }}{% endif %}</p>
+  <p class="mb-1"><a href="mailto:{{ person.email }}">{{ person.email }}</a></p>
+  {% if person.website %}<p class="mb-1"><a href="{{ person.website }}" rel="noopener noreferrer nofollow" target="_blank">{{ person.website }}</a></p>{% endif %}
+  <p>{% for skill in person.skills %}<span class="badge text-bg-secondary me-1">{{ skill.name }}</span>{% endfor %}</p>
+  {% if person.about %}<p class="preserve-lines">{{ person.about }}</p>{% endif %}
+  {% if item.message %}<blockquote class="border-start ps-3 preserve-lines">{{ item.message }}</blockquote>{% endif %}
+  <form class="row g-2" method="post" action="{{ url_for('applications.set_status', application_id=item.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="col-auto">
+      <select class="form-select" name="status" aria-label="Status de {{ person.name }}">
+        {% for value, text in APPLICATION_STATUSES.items() %}<option value="{{ value }}" {{ "selected" if item.status == value }}>{{ text }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-auto"><button class="btn btn-outline-primary">Atualizar status</button></div>
+  </form>
+</div></div>
+{% else %}
+<p class="text-muted">Ninguém se candidatou ainda.</p>
+{% endfor %}
+{% endblock %}

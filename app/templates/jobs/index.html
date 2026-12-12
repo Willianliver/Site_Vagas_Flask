@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "macros.html" import job_card with context %}
+{% block title %}Vagas{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Vagas</h1>
+<form class="row g-2 mb-4" method="get" role="search">
+  <div class="col-md-4"><input class="form-control" type="search" name="q" value="{{ filters.q }}" placeholder="Cargo, tecnologia ou empresa" aria-label="Buscar"></div>
+  {% for name, label, options in [("nivel", "Nível", LEVELS), ("modalidade", "Modalidade", WORK_MODES), ("contrato", "Contrato", CONTRACTS)] %}
+  <div class="col-md-2">
+    <select class="form-select" name="{{ name }}" aria-label="{{ label }}">
+      <option value="">{{ label }}</option>
+      {% for value, text in options.items() %}<option value="{{ value }}" {{ "selected" if filters[name] == value }}>{{ text }}</option>{% endfor %}
+    </select>
+  </div>
+  {% endfor %}
+  <div class="col-md-2 d-grid"><button class="btn btn-primary">Filtrar</button></div>
+</form>
+
+<p class="text-muted">{{ pagination.total }} vaga(s) encontrada(s){% if filters %} · <a href="{{ url_for('jobs.index') }}">limpar filtros</a>{% endif %}</p>
+{% for job in pagination.items %}{{ job_card(job) }}{% endfor %}
+
+{% if pagination.pages > 1 %}
+<nav aria-label="Paginação"><ul class="pagination">
+  {% if pagination.has_prev %}<li class="page-item"><a class="page-link" href="{{ url_for('jobs.index', page=pagination.prev_num, **filters) }}">Anterior</a></li>{% endif %}
+  <li class="page-item disabled"><span class="page-link">{{ pagination.page }} de {{ pagination.pages }}</span></li>
+  {% if pagination.has_next %}<li class="page-item"><a class="page-link" href="{{ url_for('jobs.index', page=pagination.next_num, **filters) }}">Próxima</a></li>{% endif %}
+</ul></nav>
+{% endif %}
+{% endblock %}

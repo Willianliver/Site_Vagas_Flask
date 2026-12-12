@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "macros.html" import field %}
+{% block title %}Criar conta{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-6">
+  <h1 class="h3 mb-3">Criar conta</h1>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <fieldset class="mb-3">
+      <legend class="form-label fs-6">{{ form.role.label.text }}</legend>
+      {% for option in form.role %}
+      <div class="form-check form-check-inline">{{ option(class="form-check-input") }} {{ option.label(class="form-check-label") }}</div>
+      {% endfor %}
+    </fieldset>
+    {{ field(form.name) }}
+    {{ field(form.email, type="email") }}
+    {{ field(form.password) }}
+    {{ field(form.confirm) }}
+    {{ form.submit(class="btn btn-primary") }}
+  </form>
+</div></div>
+{% endblock %}
